@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventify AI - Smart Event Management for Students</title>
+    <!-- 1. Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- NEW: 2. Add config for custom color -->
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'primary': '#0E2841',
+                'primary-dark': '#0B2034', // Darker for hover
+                'primary-light': '#E7F0F7', // Lighter for icon/chart backgrounds
+                'primary-lighter': '#B0D1E9', // Even lighter for chart
+              }
+            }
+          }
+        }
+    </script>
+    <!-- 3. Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* 4. Apply Inter font as the default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom style for the modal */
+        #demo-modal {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header / Navigation -->
+    <header class="absolute top-0 left-0 w-full z-10 p-4">
+        <div class="container mx-auto max-w-6xl flex justify-between items-center px-4">
+            <!-- CHANGED: text-teal-600 to text-primary -->
+            <h1 class="text-2xl font-bold text-primary">Eventify AI</h1>
+            <nav class="hidden md:flex space-x-6">
+                <!-- CHANGED: hover:text-teal-600 to hover:text-primary -->
+                <a href="#problem" class="text-gray-600 hover:text-primary">The Problem</a>
+                <a href="#features" class="text-gray-600 hover:text-primary">Features</a>
+                <a href="#model" class="text-gray-600 hover:text-primary">Business Model</a>
+                <a href="#target" class="text-gray-600 hover:text-primary">For Who?</a>
+                <a href="#team" class="text-gray-600 hover:text-primary">The Team</a>
+            </nav>
+            <!-- CHANGED: Button text -->
+            <button onclick="showModal()" class="bg-primary text-white font-semibold px-5 py-2 rounded-lg shadow-md hover:bg-primary-dark transition-colors">
+                Join the Waitlist
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="pt-24 md:pt-32">
+        <section class="container mx-auto max-w-6xl px-4 py-16 md:py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Hero Text -->
+                <div class="text-center md:text-left">
+                    <!-- CHANGED: text-teal-600 to text-primary -->
+                    <span class="text-primary font-semibold uppercase tracking-wide">For Student Organizers</span>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mt-2 mb-6">
+                        Stop the event chaos.
+                        <br>
+                        Start the engagement.
+                    </h2>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Eventify AI is the all-in-one platform designed for student clubs. Plan, promote, and execute successful events with less stress and better organization.
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <!-- CHANGED: Button text -->
+                        <button onclick="showModal()" class="bg-primary text-white font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-primary-dark transition-colors text-lg">
+                            Join the Waitlist
+                        </button>
+                        <a href="#features" class="bg-gray-100 text-gray-800 font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-gray-200 transition-colors text-lg">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image / Prototype Mockup -->
+                <div class="bg-gray-50 p-4 rounded-xl shadow-2xl border border-gray-100">
+                    <div class="w-full h-4 bg-gray-100 rounded-t-lg flex items-center space-x-1.5 px-3">
+                        <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-b-lg">
+                        <h3 class="text-lg font-semibold mb-3">Eventify AI - Smart Event Management</h3>
+                        <!-- Fake Chart -->
+                        <div class="w-full bg-gray-50 p-4 rounded-lg shadow-inner">
+                            <p class="text-sm font-medium mb-2">Engagement Analytics</p>
+                            <div class="flex items-end h-32 space-x-2">
+                                <!-- CHANGED: bg-teal-200 to bg-primary-lighter -->
+                                <div class="w-full bg-primary-lighter rounded-t-md" style="height: 40%"></div>
+                                <div class="w-full bg-primary-lighter rounded-t-md" style="height: 60%"></div>
+                                <!-- CHANGED: bg-teal-500 to bg-primary -->
+                                <div class="w-full bg-primary rounded-t-md shadow-lg" style="height: 85%"></div>
+                                <div class="w-full bg-primary-lighter rounded-t-md" style="height: 55%"></div>
+                                <div class="w-full bg-primary-lighter rounded-t-md" style="height: 70%"></div>
+                            </div>
+                        </div>
+                        <!-- Fake Task List -->
+                        <div class="w-full bg-gray-50 p-4 rounded-lg shadow-inner mt-4">
+                            <p class="text-sm font-medium mb-3">Automated Tasks</p>
+                            <div class="flex items-center space-x-3">
+                                <!-- CHANGED: text-teal-600 to text-primary -->
+                                <input type="checkbox" checked class="text-primary rounded-md" disabled>
+                                <span class="text-gray-800 line-through">Book lecture hall 50A</span>
+                            </div>
+                            <div class="flex items-center space-x-3 mt-2">
+                                <!-- CHANGED: text-teal-600 to text-primary -->
+                                <input type="checkbox" class="text-primary rounded-md">
+                                <span class="text-gray-800">Send promotion emails</span>
+                            </div>
+                            <div class="flex items-center space-x-3 mt-2">
+                                <!-- CHANGED: text-teal-600 to text-primary -->
+                                <input type="checkbox" class="text-primary rounded-md">
+                                <span class="text-gray-800">Order pizza</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Problem Section (Section 5 from your doc) -->
+        <!-- CHANGED: bg-white to bg-primary, and text colors inside -->
+        <section id="problem" class="bg-primary py-16 md:py-20">
+            <div class="container mx-auto max-w-6xl px-4">
+                <div class="text-center max-w-3xl mx-auto">
+                    <!-- CHANGED: text-gray-900 to text-white -->
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">The struggle with student events is real.</h2>
+                    <!-- CHANGED: text-gray-600 to text-primary-light -->
+                    <p class="text-xl text-primary-light mt-4">
+                        Student leaders are passionate, but they lack the professional tools needed for event planning, leading to stress, chaos, and low attendance.
+                    </p>
+                </div>
+                <!-- These cards are bg-gray-50, so they will stand out. No change needed. -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-center">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100">
+                        <h3 class="text-xl font-bold text-red-600">Logistical Nightmares</h3>
+                        <p class="text-gray-600 mt-2">Endless spreadsheets, missed deadlines, and chaotic team communication.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100">
+                        <h3 class="text-xl font-bold text-red-600">Budgeting Guesswork</h3>
+                        <p class="text-gray-600 mt-2">No historical data to base budgets on, leading to overspending or underspending.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100">
+                        <h3 class="text-xl font-bold text-red-600">Low Engagement</h3>
+                        <p class="text-gray-600 mt-2">Ineffective promotion and no way to gauge student interest before or during the event.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution / Features Section (Section 6 from your doc) -->
+        <!-- This section is bg-gray-100, so it remains light -->
+        <section id="features" class="py-16 md:py-20">
+            <div class="container mx-auto max-w-6xl px-4">
+                <div class="text-center max-w-3xl mx-auto">
+                    <!-- CHANGED: text-teal-600 to text-primary -->
+                    <span class="text-primary font-semibold uppercase tracking-wide">Our Solution</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">Meet Eventify AI: Your new co-organizer.</h2>
+                    <p class="text-xl text-gray-600 mt-4">
+                        A single, smart dashboard that gives you the powers of a professional event planner.
+                    </p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
+                    <!-- Feature 1: AI Budget Planner -->
+                    <div class="flex items-start space-x-6 p-6 bg-gray-50 rounded-xl shadow-lg border border-gray-100">
+                        <!-- Icon -->
+                        <!-- CHANGED: bg-teal-100 to bg-primary-light and text-teal-600 to text-primary -->
+                        <div class="flex-shrink-0 bg-primary-light text-primary p-3 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10h-8a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1Z"/><path d="M15 10V6.5a2.5 2.5 0 0 0-5 0V10"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">AI Budget Planner</h3>
+                            <p class="text-gray-600">Suggests budget allocations based on your event type, expected attendance, and past event data. No more guesswork.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2: Automated Task Lists -->
+                    <div class="flex items-start space-x-6 p-6 bg-gray-50 rounded-xl shadow-lg border border-gray-100">
+                        <!-- Icon -->
+                        <!-- CHANGED: bg-teal-100 to bg-primary-light and text-teal-600 to text-primary -->
+                        <div class="flex-shrink-0 bg-primary-light text-primary p-3 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 14 2 2 4-4"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Automated Task Lists</h3>
+                            <p class="text-gray-600">Generates smart checklists with deadlines and assigns tasks to team members. Everyone knows exactly what to do and when.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3: Smart Promotion -->
+                    <div class="flex items-start space-x-6 p-6 bg-gray-50 rounded-xl shadow-lg border border-gray-100">
+                        <!-- Icon -->
+                        <!-- CHANGED: bg-teal-100 to bg-primary-light and text-teal-600 to text-primary -->
+                        <div class="flex-shrink-0 bg-primary-light text-primary p-3 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Smart Promotion</h3>
+                            <p class="text-gray-600">Recommends the best channels (social media, email) to reach your target students and even provides post templates.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4: Engagement Analytics -->
+                    <div class="flex items-start space-x-6 p-6 bg-gray-50 rounded-xl shadow-lg border border-gray-100">
+                        <!-- Icon -->
+                        <!-- CHANGED: bg-teal-100 to bg-primary-light and text-teal-600 to text-primary -->
+                        <div class="flex-shrink-0 bg-primary-light text-primary p-3 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Engagement Analytics</h3>
+                            <p class="text-gray-600">Track ticket registrations, audience demographics, and get real-time feedback during your event with QR code polls.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Model Section (Section 9 from your doc) -->
+        <!-- CHANGED: bg-white to bg-primary, and text colors inside -->
+        <section id="model" class="py-16 md:py-20 bg-primary">
+            <div class="container mx-auto max-w-6xl px-4">
+                <div class="text-center max-w-3xl mx-auto">
+                    <!-- CHANGED: text-primary to text-primary-lighter -->
+                    <span class="text-primary-lighter font-semibold uppercase tracking-wide">Business Model</span>
+                    <!-- CHANGED: text-gray-900 to text-white -->
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-2">A sustainable model for success.</h2>
+                    <!-- CHANGED: text-gray-600 to text-primary-light -->
+                    <p class="text-xl text-primary-light mt-4">
+                        Our plan is simple: deliver immense value to universities, who then provide it as a powerful tool for their students.
+                    </p>
+                </div>
+
+                <!-- These cards are bg-gray-50, so they will stand out. No change needed. -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-left">
+                    <!-- Key Partners & Value -->
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100">
+                        <!-- CHANGED: text-teal-700 to text-primary -->
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Value & Key Partners</h3>
+                        <p class="text-gray-600 mb-4">
+                            We partner directly with **University Administrations** and **Student Affairs Offices**. They are our primary customers.
+                        </p>
+                        <p class="text-gray-600">
+                            Our value is providing a tool that increases student engagement, provides budget oversight, and reduces administrative overhead.
+                        </p>
+                    </div>
+
+                    <!-- Revenue Streams -->
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100">
+                        <!-- CHANGED: text-teal-700 to text-primary -->
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Revenue Streams</h3>
+                        <p class="text-gray-600 mb-2">
+                            <strong class="text-gray-900">B2B SaaS Model:</strong> Universities (like AASTMT) pay a single annual subscription fee.
+                        </p>
+                        <p class="text-gray-600">
+                            This license gives access to all official student clubs and unions, making it a central campus resource.
+                        </p>
+                    </div>
+
+                    <!-- Cost Structure -->
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100">
+                        <!-- CHANGED: text-teal-700 to text-primary -->
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Cost Structure</h3>
+                        <p class="text-gray-600 mb-2">
+                            <strong class="text-gray-900">Fixed Costs:</strong> Salaries for our core development and support team.
+                        </p>
+                        <p class="text-gray-600">
+                            <strong class="text-gray-900">Variable Costs:</strong> Cloud hosting (e.g., AWS/Google Cloud) and AI model API usage.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Target Market Section (Section 7 from your doc) -->
+        <!-- This section is already bg-primary, so it matches. No change needed. -->
+        <section id="target" class="bg-primary text-white py-16 md:py-20">
+            <div class="container mx-auto max-w-6xl px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold">Built for student leaders.</h2>
+                    <!-- CHANGED: text-teal-100 to text-primary-light -->
+                    <p class="text-xl text-primary-light mt-4">
+                        This isn't a generic corporate tool. Eventify AI is designed specifically for the unique challenges of campus life.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- CHANGED: bg-teal-600 to bg-primary-dark -->
+                    <div class="bg-primary-dark p-4 rounded-lg">
+                        <h4 class="font-bold text-lg">University Student Unions</h4>
+                    </div>
+                    <div class="bg-primary-dark p-4 rounded-lg">
+                        <h4 class="font-bold text-lg">Academic & Social Clubs</h4>
+                    </div>
+                    <div class="bg-primary-dark p-4 rounded-lg">
+                        <h4 class="font-bold text-lg">Student Activity Organizers</h4>
+                    </div>
+                    <div class="bg-primary-dark p-4 rounded-lg">
+                        <h4 class="font-bold text-lg">Faculty Event Coordinators</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- This section is bg-gray-100, so it remains light -->
+        <section id="team" class="py-16 md:py-20">
+            <div class="container mx-auto max-w-6xl px-4">
+                <div class="text-center max-w-3xl mx-auto">
+                    <!-- CHANGED: text-teal-600 to text-primary -->
+                    <span class="text-primary font-semibold uppercase tracking-wide">Meet the Team</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">The minds behind the magic.</h2>
+                    <p class="text-xl text-gray-600 mt-4">
+                        We are a team of AASTMT students passionate about solving the problems we face every day.
+                    </p>
+                </div>
+
+                <!-- Team Member Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mt-16">
+                    <!-- Team Member 1 -->
+                    <div class="text-center">
+                        <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto flex items-center justify-center mb-4 overflow-hidden">
+                             <!-- Placeholder: Replace with a real image or keep as SVG icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenod" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Mohamed Elsaadany</h3>
+                        <!-- CHANGED: text-teal-600 to text-primary -->
+                        <p class="text-primary font-semibold">Team Leader / AI & Backend Lead</p>
+                        <p class="text-gray-600 mt-2 text-sm">Oversees the project vision and develops the core AI models for budgeting and promotion.</p>
+                    </div>
+
+                    <!-- Team Member 2 -->
+                    <div class="text-center">
+                        <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto flex items-center justify-center mb-4 overflow-hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Marwan Sherif
+</h3>
+                        <!-- CHANGED: text-teal-600 to text-primary -->
+                        <p class="text-primary font-semibold">Frontend & UX Lead</p>
+                        <p class="text-gray-600 mt-2 text-sm">Designs and builds the user-friendly web dashboard, ensuring a seamless experience.</p>
+                    </div>
+
+                    <!-- Team Member 3 -->
+                    <div class="text-center">
+                        <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto flex items-center justify-center mb-4 overflow-hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Mohamed Elsaadany & Marwan Sherif
+</h3>
+                        <!-- CHANGED: text-teal-600 to text-primary -->
+                        <p class="text-primary font-semibold">Business & Marketing Lead</p>
+                        <p class="text-gray-600 mt-2 text-sm">Develops the business model, go-to-market strategy, and manages club outreach.</p>
+                    </div>
+                    
+                    <!-- Add Team Member 4 if needed -->
+                    <!--
+                    <div class="text-center">
+                        <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto flex items-center justify-center mb-4 overflow-hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">[Team Member 4 Name]</h3>
+                        <p class="text-teal-600 font-semibold">[Role]</p> 
+                        <p class="text-gray-600 mt-2 text-sm">[Brief description of their responsibilities.]</p>
+                    </div>
+                    -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <!-- CHANGED: bg-white to bg-primary, and text/button colors inside -->
+        <section class="py-16 md:py-24 bg-primary">
+            <div class="container mx-auto max-w-3xl px-4 text-center">
+                <!-- CHANGED: text-gray-900 to text-white -->
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Revolutionize your campus events.</h2>
+                <!-- CHANGED: text-gray-600 to text-primary-light -->
+                <p class="text-xl text-primary-light mt-4 mb-8">
+                    Be the first to bring Eventify AI to your university. Join our waitlist and we'll reach out to schedule a private demo for your team.
+                </p>
+                <!-- CHANGED: Button from bg-primary to bg-white, and text from white to primary -->
+                <button onclick="showModal()" class="bg-white text-primary font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-gray-100 transition-colors text-xl">
+                    Join the Waitlist
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-12">
+        <div class="container mx-auto max-w-6xl px-4 text-center">
+            <h3 class="text-xl font-bold text-white">Eventify AI</h3>
+            <p class="mt-2 text-sm">AASTMT - Faculty of Computing & Information Technology<br>Midterm Project - Entrepreneurship Skills (GNC1401)</p>
+            <p class="mt-4 text-sm">&copy; 2025 Eventify AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 
+      MODAL POPUP
+      This is a custom message box, which is much more professional than alert().
+    -->
+    <div id="demo-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 opacity-0 hidden" onclick="hideModal()">
+        <!-- NEW: Added "modal-content" wrapper for form switching -->
+        <div id="modal-content" class="bg-white rounded-lg shadow-2xl p-8 max-w-sm w-full" onclick="event.stopPropagation()">
+            
+            <!-- 1. FORM STATE (Visible by default) -->
+            <div id="form-content">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Join the Waitlist</h3>
+                <p class="text-gray-600 mb-6">
+                    Be the first to know when Eventify AI launches.
+                </p>
+                
+                <!-- NEW: Waitlist Form -->
+                <form id="waitlist-form" action="https://formsubmit.co/m.elsaadany262@gmail.com" method="POST" target="_blank">
+                    <input type="hidden" name="_subject" value="New Eventify AI Waitlist Signup!">
+                    
+                    <div class="mb-4">
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                        <input type="text" name="name" id="name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your full name">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" name="email" id="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="your.email@aast.edu">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number (Optional)</label>
+                        <input type="tel" name="phone" id="phone" class="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="01xxxxxxxxx">
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="student-id" class="block text-sm font-medium text-gray-700 mb-1">Student ID</label>
+                        <input type="text" name="student_id" id="student-id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your AAST ID">
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary text-white font-semibold px-5 py-3 rounded-lg shadow-md hover:bg-primary-dark transition-colors">
+                        Submit
+                    </button>
+                </form>
+            </div>
+
+            <!-- 2. SUCCESS STATE (Hidden by default) -->
+            <div id="success-content" class="hidden text-center">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Thank You!</h3>
+                <p class="text-gray-600 mb-6">
+                    You're officially on the waitlist! We'll be in touch soon.
+                    <br><br>
+                    Please check the new tab to complete the reCAPTCHA if prompted.
+                </p>
+                <button onclick="hideModal()" class="w-full bg-primary text-white font-semibold px-5 py-2 rounded-lg shadow-md hover:bg-primary-dark transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Modal -->
+    <script>
+        const modal = document.getElementById('demo-modal');
+        const modalContent = document.getElementById('modal-content');
+        const formContent = document.getElementById('form-content');
+        const successContent = document.getElementById('success-content');
+        const waitlistForm = document.getElementById('waitlist-form');
+
+        function showModal() {
+            // Reset form in case it was already submitted
+            formContent.classList.remove('hidden');
+            successContent.classList.add('hidden');
+            waitlistForm.reset();
+
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10); // Fade in
+        }
+
+        function hideModal() {
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300); // Fade out
+        }
+
+        // NEW: Handle form submission
+        waitlistForm.addEventListener('submit', function() {
+            // Give instant feedback
+            formContent.classList.add('hidden');
+            successContent.classList.remove('hidden');
+            
+            // The form will submit in a new tab due to target="_blank"
+            // We don't need to call hideModal() here, we let them read the success message.
+        });
+
+        // Optional: Close modal if 'Escape' key is pressed
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                hideModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
